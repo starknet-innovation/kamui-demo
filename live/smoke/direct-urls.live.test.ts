@@ -15,14 +15,17 @@ const DIRECT_URLS = envString('KAMUI_DIRECT_URLS')?.split(',').map((url) => url.
 
 describe('direct Cloud Run URLs are not reachable from the internet', () => {
   it.each(DIRECT_URLS)('%s', async (url) => {
-    let status: number;
+    let res: Response;
     try {
-      status = (await fetchWithTimeout(url)).status;
+      res = await fetchWithTimeout(url);
     } catch {
       return; // refused at the connection level: as good as a 403
     }
-    // 403/404 are the expected answers. Anything below 400 (a 2xx, or a redirect somewhere)
-    // means the service answered without going through the load balancer.
-    expect(status, `${url} answered HTTP ${status}; it must not be reachable directly (expected 403/404)`).toBeGreaterThanOrEqual(400);
+    // Only Cloud Run's own ingress denial counts: 403, or its 404 HTML page ("Error: Page not
+    // found"). Any other status, including 5xx/429 or an app-level 404, means a request got through
+    // to the service without the load balancer and Cloud Armor.
+    const body = await res.text();
+    const denied = res.status === 403 || (res.status === 404 && body.includes('Error: Page not found'));
+    expect(denied, `${url} answered HTTP ${res.status}; it must not be reachable directly (expected Cloud Run's 403 or 404 denial page)`).toBe(true);
   });
 });
