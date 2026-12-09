@@ -1,0 +1,39 @@
+name: Live checks (Sepolia)
+
+# Smoke tests against the hosted Sepolia deployment. Scheduled and manual only: live services
+# can fail for reasons unrelated to a pull request, so these never gate PRs.
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # smoke checks and free test-account checks
+    - cron: "17 6 * * *"     # once a day: also the paid test-account flow (2 wallet transactions)
+  workflow_dispatch:
+    inputs:
+      paid:
+        description: "Also run the paid test-account flow (2 sponsored wallet transactions)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-checks
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.2.21"
+      - run: bun install --frozen-lockfile
+      - run: bun run test:live
+        env:
+          # Optional, for the test-account flows; those tests skip themselves when unset.
+          KAMUI_E2E_ACCOUNT: ${{ vars.KAMUI_E2E_ACCOUNT }}
+          KAMUI_E2E_OWNER_KEY: ${{ secrets.KAMUI_E2E_OWNER_KEY }}
+          # Paid flows stay within the account's hourly wallet limits only if they run rarely.
+          KAMUI_E2E_PAID: ${{ (github.event.schedule == '17 6 * * *' || inputs.paid) && '1' || '' }}
