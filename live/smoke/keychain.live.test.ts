@@ -36,6 +36,13 @@ describe(`keychain ${KEYCHAIN_URL}/config.json`, () => {
 
   it('contains nothing that looks private', () => {
     expect(findSecretLookingFields(config), 'config.json has fields that look private').toEqual([]);
+    // Match the reviewed addresses without printing unexpected values in the CI log.
+    const { sweepTokens } = config;
+    const expectedTokens = [EXPECTED.strkToken, EXPECTED.ethToken];
+    const reviewedTokens = Array.isArray(sweepTokens)
+      && sweepTokens.length === expectedTokens.length
+      && expectedTokens.every((address) => sweepTokens.includes(address));
+    expect(reviewedTokens, 'sweepTokens differs from the reviewed Sepolia STRK and ETH addresses').toBe(true);
   });
 });
 

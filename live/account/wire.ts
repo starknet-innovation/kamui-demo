@@ -81,8 +81,8 @@ export function rawOutsideCalldata(o: RawOutside): string[] {
 /** An `[r, s]` from a throwaway key: right shape, owner of nothing. */
 export const strangerSignature = (): string[] => signHash(toHex(BigInt(randomFelt()) >> 8n), randomFelt());
 
-/** A STRK transfer: a call wallet funding must never pay for. Amount 1 fri, to a random address. */
-export const strkTransfer = (strk: string): Call => ({ contractAddress: strk, entrypoint: 'transfer', calldata: [randomAddress(), '0x1', '0x0'] });
+/** A transfer of 1 fri, to a random address by default. */
+export const strkTransfer = (strk: string, recipient = randomAddress()): Call => ({ contractAddress: strk, entrypoint: 'transfer', calldata: [recipient, '0x1', '0x0'] });
 
 /** `revoke_session_key` of a random key: an allow-listed management call that changes nothing real. */
 export const harmlessRevoke = (account: string): Call => ({ contractAddress: account, entrypoint: 'revoke_session_key', calldata: [randomAddress()] });

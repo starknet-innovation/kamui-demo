@@ -57,9 +57,10 @@ describe('/wallet/sponsor (owner-authorized wallet maintenance) refuses before a
     refused(await post('/wallet/sponsor', { account, calldata }), 400, 'PAYMASTER_CALLER_MUST_BE_ANY');
   });
 
-  it('refuses a call to another contract (a STRK transfer)', async () => {
+  it('rejects a STRK transfer back to the sending account under the sweep policy', async () => {
     const account = randomAddress();
-    const calldata = rawOutsideCalldata({ ...window(), calls: [strkTransfer(STRK)], signature: strangerSignature() });
+    // A migration sweep must move funds to a different account.
+    const calldata = rawOutsideCalldata({ ...window(), calls: [strkTransfer(STRK, account)], signature: strangerSignature() });
     refused(await post('/wallet/sponsor', { account, calldata }), 400, 'WALLET_CALL_NOT_ALLOWED');
   });
 
