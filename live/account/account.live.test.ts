@@ -54,10 +54,10 @@ describe.skipIf(skip !== null)('test account (free checks)', () => {
       expect(await reader.isOutsideNonceAvailable(nonce), 'the refused nonce was used on chain').toBe(true);
     });
 
-    it('refuses a STRK transfer from the account', async () => {
-      // Signed by a stranger on purpose: the call allow-list refuses it first, and if that check
+    it('rejects a STRK transfer back to the sending account under the sweep policy', async () => {
+      // Signed by a stranger on purpose: the sweep policy refuses it first, and if that check
       // were ever missing the signature check would still refuse it before any debit.
-      const calldata = rawOutsideCalldata({ executeBefore: now() + 300, calls: [strkTransfer(STRK)], signature: strangerSignature() });
+      const calldata = rawOutsideCalldata({ executeBefore: now() + 300, calls: [strkTransfer(STRK, account)], signature: strangerSignature() });
       const answer = await post('/wallet/sponsor', { account, calldata });
       expect(answer.transactionHash, show(answer)).toBeUndefined();
       expect({ status: answer.status, error: answer.error }, show(answer)).toEqual({ status: 400, error: 'WALLET_CALL_NOT_ALLOWED' });
