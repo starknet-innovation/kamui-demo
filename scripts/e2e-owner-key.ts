@@ -27,9 +27,8 @@
 import { spawnSync } from 'node:child_process';
 import { RpcProvider } from 'starknet';
 import { KamuiReader, MAX_OWNERS, addOwnerCall, keyPairFromPrivateKey, newKeyPair, ownerOutsideExecution, signNewOwner } from '@kamui/sdk';
+import { PINNED_CLASS_HASH, SN_SEPOLIA } from '../live/account/env';
 
-const SN_SEPOLIA = '0x534e5f5345504f4c4941';
-const PINNED_CLASS_HASH = '0x1e128dae2cb709cac9263afa1c6fdb33f7f1f5c2d969547d9739326d08399f6';
 const STARK_ORDER = 0x800000000000010ffffffffffffffffb781126dcae7b2321e66a241adc64d2fn;
 
 type Options = { account?: string; repo: string; keychain: string; rpc: string; dryRun: boolean };

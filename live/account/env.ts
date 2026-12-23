@@ -8,16 +8,13 @@
 // a snapshot or a log line.
 import { ec } from 'starknet';
 import { envFlag, envString, KEYCHAIN_URL, RPC_URLS } from '../lib/env';
+import { EXPECTED } from '../smoke/expected';
 
 /** Starknet Sepolia's chain id, the short string 'SN_SEPOLIA'. Nothing here runs on another chain. */
 export const SN_SEPOLIA = '0x534e5f5345504f4c4941';
 
-/**
- * The Kamui account class the hosted Sepolia deployment pins (keychain /config.json `classHash`,
- * kamui `services/backend/deployments.env`). Update it together with live/smoke/expected.ts when
- * the class is intentionally changed.
- */
-export const PINNED_CLASS_HASH = '0x1e128dae2cb709cac9263afa1c6fdb33f7f1f5c2d969547d9739326d08399f6';
+/** The Kamui account class pinned by the hosted Sepolia deployment. */
+export const PINNED_CLASS_HASH = EXPECTED.accountClassHash;
 
 /** `Target` test contract on Sepolia (kamui `contracts/src/mocks.cairo`): `ping()` and `count()`. */
 export const TARGET = '0x2f8ce9fcc5f6e165ab5dcccf865c4c08e7d752d6b930938195683eef9f43dfc';
