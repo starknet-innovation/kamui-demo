@@ -21,7 +21,8 @@ export function findSecretLookingFields(value: unknown, path = ''): string[] {
   if (value !== null && typeof value === 'object') {
     for (const [key, child] of Object.entries(value)) {
       const childPath = path ? `${path}.${key}` : key;
-      if (SECRET_NAME.test(key)) found.push(`${childPath}: name looks private`);
+      // The public config check pins the root sweepTokens field to public contract addresses.
+      if (childPath !== 'sweepTokens' && SECRET_NAME.test(key)) found.push(`${childPath}: name looks private`);
       found.push(...findSecretLookingFields(child, childPath));
     }
   } else if (typeof value === 'string') {
