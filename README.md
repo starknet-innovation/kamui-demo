@@ -170,6 +170,7 @@ gains a key, review it for private data and add it there.
 | `KAMUI_RELAYER_MIN_STRK` | `100` | Relayer balance threshold |
 | `KAMUI_TLS_MIN_DAYS` | `14` | Certificate expiry threshold |
 | `KAMUI_DIRECT_URLS` | the Sepolia `run.app` URLs | Comma-separated URLs that must not be reachable |
+| `KAMUI_DEPLOY_WAIT_MIN` | `0` (`12` in the workflow) | Minutes to wait before the checks while the API answers 403 or 503, as it does during a deploy |
 | `KAMUI_LIVE_XFF` | unset | `1` enables the manual forged-`X-Forwarded-For` check |
 
 `KAMUI_LIVE_XFF=1 bun run test:live` sends a handful of requests with forged and malformed

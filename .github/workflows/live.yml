@@ -23,7 +23,7 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # up to 12 of them waiting for a deploy
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -32,6 +32,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test:live
         env:
+          # A Sepolia deploy closes the API (403 or 503) for a few minutes. Longer is an outage: red.
+          KAMUI_DEPLOY_WAIT_MIN: "12"
           # Optional, for the test-account flows; those tests skip themselves when unset.
           KAMUI_E2E_ACCOUNT: ${{ vars.KAMUI_E2E_ACCOUNT }}
           KAMUI_E2E_OWNER_KEY: ${{ secrets.KAMUI_E2E_OWNER_KEY }}
