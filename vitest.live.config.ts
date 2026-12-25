@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['live/**/*.live.test.ts'],
+    globalSetup: ['live/global-setup.ts'],
     testTimeout: 30_000,
     hookTimeout: 30_000,
     retry: 0,
