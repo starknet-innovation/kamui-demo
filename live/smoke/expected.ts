@@ -5,11 +5,12 @@
 // 19487744 and a new KMS relayer.
 // Since 2026-12-24 new accounts use the upgradeable account class (kamui
 // contracts/next-account-classes.txt); the registry address did not change.
-// Then version 2 of that class (kamui contracts/account-classes-v2.txt), with the same registry.
+// Then versions 2 and 3 of that class (kamui contracts/account-classes-v2.txt and
+// account-classes-v3.txt), with the same registry.
 
 export const EXPECTED = {
   chain: 'SN_SEPOLIA',
-  accountClassHash: '0x6976c1714a94a14c464dfc28f6e954391e127761ecf9145ccfb6073c1c671c7',
+  accountClassHash: '0x50a4bf1f8c4491c31e02b237d6ccadb9e727c1f98f9227e33ddd71ba2d5e2b8',
   jwkRegistry: '0x7cb870e570a286ecea871866723ad148693273c1227cacff1cc213415e2e8a2',
   relayer: '0x219cb7389f68f1ed180852a99e815fb8c9ddd5589cb6e7308752463032d8898',
   strkToken: '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
