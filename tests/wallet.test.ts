@@ -100,12 +100,12 @@ describe('explorers and faucet', () => {
 });
 
 describe('session requested at connect', () => {
-  it('covers STRK and ETH transfer/approve, Target.ping, spending limits, and a self-pay fee cap', () => {
+  it('covers STRK and ETH transfer, Target.ping, spending limits, and a self-pay fee cap', () => {
     const entries = SESSION_CALLS.map((c) => `${c.to}:${c.entrypoint}`);
     expect(entries).toContain(`${STRK}:transfer`);
-    expect(entries).toContain(`${STRK}:approve`);
     expect(entries).toContain(`${ETH}:transfer`);
-    expect(entries).toContain(`${ETH}:approve`);
+    // An allowance outlives the session, so the demo asks for one as a one-off transaction.
+    expect(SESSION_CALLS.some((c) => c.entrypoint === 'approve')).toBe(false);
     expect(entries).toContain(`${TARGET}:ping`);
     expect(SESSION_LIMITS.map((l) => l.token)).toEqual([STRK, ETH]);
     expect(SESSION_MAX_FEE_PER_TX).toBe(10n ** 16n);

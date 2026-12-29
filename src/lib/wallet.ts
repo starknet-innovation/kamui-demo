@@ -36,16 +36,14 @@ export const SESSION_MAX_FEE_PER_TX = 10n ** 16n;
 export const SESSION_MAX_CALLS = 50;
 export const SESSION_TTL_SECONDS = 24 * 3600;
 
-/** Scopes requested at connect: token transfers/approvals plus the demo Target.ping. */
+/** Scopes requested at connect: token transfers plus the demo Target.ping. */
 export const SESSION_CALLS = [
   { to: STRK, entrypoint: 'transfer' },
-  { to: STRK, entrypoint: 'approve' },
   { to: ETH, entrypoint: 'transfer' },
-  { to: ETH, entrypoint: 'approve' },
   { to: TARGET, entrypoint: 'ping' },
 ];
 
-/** Spending limits the keychain requires for transfer/approve (SNIP-41 Part H). */
+/** Spending limits the keychain requires for transfer (SNIP-41 Part H). */
 export const SESSION_LIMITS = [
   {
     token: STRK,
