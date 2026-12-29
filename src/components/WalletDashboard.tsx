@@ -423,10 +423,11 @@ function InteractPanel({
     <section className="dashboard-block" id="interact">
       <Card title="Interact with contracts">
         <p>
-          Approvals and writes go through the same keychain execute path as a send. A session already
-          covers <code>approve</code> on STRK and ETH, and <code>ping</code> on the demo Target. Any other
-          contract uses the account’s full authority, so the keychain will ask you to confirm. Reads are
-          free and stay on this page.
+          Approvals and writes go through the same keychain execute path as a send. The
+          session covers <code>transfer</code> on STRK and ETH, and <code>ping</code> on the demo Target. It
+          leaves out <code>approve</code>, because an allowance stays open after the session ends. Any other
+          call uses the account’s full authority, so the keychain will ask you to confirm. Reads are free
+          and stay on this page.
         </p>
 
         <h4>Approve a spender</h4>

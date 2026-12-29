@@ -24,7 +24,7 @@ import {
   type PendingExecute,
 } from './wallet';
 
-/** Create a session (STRK/ETH transfer+approve, Target.ping, spending limits, self-pay fee cap) and return the keychain URL. */
+/** Create a session (STRK/ETH transfer, Target.ping, spending limits, self-pay fee cap) and return the keychain URL. */
 export function startKamuiConnect(preferDemo = isDemoKeychain()): string {
   return beginConnect(
     {

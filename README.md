@@ -17,8 +17,9 @@ session send (`createSessionAccount`, fee cap 0.01 STRK) is offered when the acc
 deployed and has STRK. Sponsored session calls are labeled, not live: they need a server-side
 sponsor token this site cannot hold.
 
-The session requested at connect covers `transfer` and `approve` on Sepolia STRK and ETH
-(with spending limits) plus `ping` on the demo Target. An in-app **demo keychain** is a
+The session requested at connect covers `transfer` on Sepolia STRK and ETH
+(with spending limits) plus `ping` on the demo Target. It leaves out `approve`, because an
+allowance stays open after the session ends; the dashboard asks for one as a one-off transaction. An in-app **demo keychain** is a
 fallback toggle under How it works (simulated approval only).
 
 Below the dashboard, **How it works** still has a playground for every user-facing Kamui
